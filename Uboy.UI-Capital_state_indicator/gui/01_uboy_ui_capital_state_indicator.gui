@@ -113,6 +113,23 @@ types uboy_ui_capital_state_indicator_country_panel_types {
 
 					#RULER PORTRAIT
 					character_portrait_large_torso = {
+						visible = "[Not(Character.IsHistorical)]"
+						parentanchor = bottom
+						datacontext = "[Country.AccessRuler]"
+						blockoverride "show_hat" {}
+						blockoverride "highlight" {}
+					}
+
+					character_portrait_large_torso_historical_info_link = {
+						visible = "[And( Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+						parentanchor = bottom
+						datacontext = "[Country.AccessRuler]"
+						blockoverride "show_hat" {}
+						blockoverride "highlight" {}
+					}
+
+					character_portrait_large_torso_historical_no_info_link = {
+						visible = "[And( Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
 						parentanchor = bottom
 						datacontext = "[Country.AccessRuler]"
 						blockoverride "show_hat" {}
@@ -240,13 +257,16 @@ types uboy_ui_capital_state_indicator_country_panel_types {
 						autoresize = yes
 						visible = "[Not(CountryPanel.GetCountry.IsColonizable)]"
 						raw_text = "#variable @ships! [Country.GetNumShips|0]#!"
-						tooltip = "PANEL_MILITARY_NAVY_CURRENT_SHIPS_TOOLTIP"
 						using = fontsize_mega
 						minimumsize = { 60 -1 }
 						align = right|nobaseline
 						parentanchor = right
 						margin_left = 10
 						margin_right = 5
+
+						tooltipwidget = {
+							RegularTooltip_CountryShips = {}
+						}
 					}
 				}
 			}
@@ -519,7 +539,9 @@ types uboy_ui_capital_state_indicator_country_panel_types {
 				country_stats_entry = {
 					alpha = "[TransparentIfZero_int32(Country.GetNumShips)]"
 					blockoverride "stats_tooltip" {
-						tooltip = "PANEL_MILITARY_NAVY_CURRENT_SHIPS_TOOLTIP"
+						tooltipwidget = {
+							RegularTooltip_CountryShips = {}
+						}
 					}
 					blockoverride "information_icon" {
 						texture = "gfx/interface/icons/generic_icons/flotillas.dds"
@@ -702,7 +724,7 @@ types uboy_ui_capital_state_indicator_country_panel_types {
 						raw_text = "#v [Country.GetPrimaryCulturesDesc]#!"
 					}
 				}
-                
+
                 ### UBOY.UI.CAPITAL STATE INDICATOR
 				country_stats_entry = {
 					blockoverride "stats_tooltip" {}
@@ -968,11 +990,11 @@ types uboy_ui_capital_state_indicator_country_panel_types {
 					item = {
 						flowcontainer = {
 							direction = vertical
-							minimumsize = { @panel_width_half -1 }
+							minimumsize = { 260 -1 }
 							spacing = 10
+							tooltip = "[AIStrategy.GetTooltip(Country.Self)]"
 
 							flowcontainer = {
-								tooltip = "[AIStrategy.GetTooltip(Country.Self)]"
 								spacing = 10
 
 								widget = {
